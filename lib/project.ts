@@ -11,7 +11,11 @@ export const project = {
   issuesUrl: 'https://github.com/ghotso/HAS-pCloud-Backup/issues',
   setupGifUrl:
     'https://github.com/ghotso/HAS-pCloud-Backup/blob/main/docs/screenshots/auth_flow.gif',
-  hacsUrl:
+  // Home Assistant 2026.11+ ships HACS built in as the Marketplace
+  marketplaceUrl:
+    'https://my.home-assistant.io/redirect/marketplace_repository/?owner=ghotso&repository=HAS-pCloud-Backup&category=integration',
+  // Older Home Assistant versions with the separate HACS integration
+  legacyHacsUrl:
     'https://my.home-assistant.io/redirect/hacs_repository/?owner=ghotso&repository=HAS-pCloud-Backup',
   manifestPath: 'config/custom_components/pcloud_backup/manifest.json',
   defaultFolder: '/HomeAssistant/Backups',

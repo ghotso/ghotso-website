@@ -9,14 +9,14 @@ import CodeBlock from '@/components/ui/CodeBlock';
 import Icon from '@/components/ui/Icon';
 import { project } from '@/lib/project';
 
-type Tab = 'hacs' | 'manual';
+type Tab = 'marketplace' | 'manual';
 
 export default function Install() {
   const t = useTranslations('install');
   const messages = useMessages() as unknown as {
     install: Record<Tab, { steps: string[] }>;
   };
-  const [tab, setTab] = useState<Tab>('hacs');
+  const [tab, setTab] = useState<Tab>('marketplace');
   const steps = messages.install[tab].steps;
 
   return (
@@ -27,7 +27,7 @@ export default function Install() {
         <FadeIn>
           <div className="glass rounded-3xl p-2">
             <div role="tablist" className="grid grid-cols-2 gap-1 rounded-2xl bg-black/30 p-1">
-              {(['hacs', 'manual'] as const).map((id) => (
+              {(['marketplace', 'manual'] as const).map((id) => (
                 <button
                   key={id}
                   type="button"
@@ -62,12 +62,12 @@ export default function Install() {
                   transition={{ duration: 0.2 }}
                 >
                   <a
-                    href={tab === 'hacs' ? project.hacsUrl : `${project.releasesUrl}/latest`}
+                    href={tab === 'marketplace' ? project.marketplaceUrl : `${project.releasesUrl}/latest`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group mb-6 inline-flex items-center gap-2 rounded-xl border border-ghotso-primary/30 bg-ghotso-primary/10 px-5 py-2.5 text-sm font-semibold text-ghotso-primary transition-colors hover:bg-ghotso-primary/20"
                   >
-                    <Icon name={tab === 'hacs' ? 'home' : 'download'} className="h-4 w-4" />
+                    <Icon name={tab === 'marketplace' ? 'home' : 'download'} className="h-4 w-4" />
                     {t(`${tab}.button`)}
                     <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </a>
@@ -91,6 +91,20 @@ export default function Install() {
                       </li>
                     ))}
                   </ol>
+
+                  {tab === 'marketplace' && (
+                    <p className="mt-6 border-t border-white/5 pt-4 text-sm text-ghotso-text-muted">
+                      {t('marketplace.legacy')}{' '}
+                      <a
+                        href={project.legacyHacsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-ghotso-accent underline-offset-4 hover:underline"
+                      >
+                        {t('marketplace.legacyLink')}
+                      </a>
+                    </p>
+                  )}
                 </motion.div>
               </AnimatePresence>
             </div>

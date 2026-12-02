@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "pCloud Backup für Home Assistant · ghotso",
-    "description": "Nativer Home-Assistant-Backup-Agent für pCloud. Verschlüsselte Home-Assistant-Backups direkt in deinem pCloud-Konto speichern, wiederherstellen und verwalten. Installation über HACS."
+    "description": "Nativer Home-Assistant-Backup-Agent für pCloud. Verschlüsselte Home-Assistant-Backups direkt in deinem pCloud-Konto speichern, wiederherstellen und verwalten. Installation über den Home-Assistant-Marketplace."
   },
   "nav": {
     "features": "Features",
@@ -16,11 +16,11 @@
     "home": "ghotso.dev Startseite"
   },
   "hero": {
-    "badge": "Home-Assistant-Integration · verfügbar in HACS",
+    "badge": "Home-Assistant-Integration · im Marketplace",
     "titleA": "Deine Home-Assistant-Backups,",
     "titleB": "sicher in pCloud.",
     "description": "Ein nativer Backup-Agent, der sich direkt in das Backup-System von Home Assistant einklinkt. Verschlüsselte Backups landen in deinem eigenen pCloud-Konto und sind jederzeit wiederherstellbar.",
-    "ctaHacs": "Zu HACS hinzufügen",
+    "ctaMarketplace": "Im Marketplace öffnen",
     "ctaGithub": "Auf GitHub ansehen",
     "stats": {
       "stars": "GitHub-Sterne",
@@ -81,8 +81,8 @@
     "subtitle": "Vier Schritte bis zum Offsite-Backup.",
     "steps": {
       "install": {
-        "title": "Über HACS installieren",
-        "text": "Repository mit einem Klick hinzufügen, herunterladen, Home Assistant neu starten."
+        "title": "Aus dem Marketplace installieren",
+        "text": "Mit einem Klick im Home-Assistant-Marketplace öffnen, herunterladen, Home Assistant neu starten."
       },
       "auth": {
         "title": "pCloud verbinden",
@@ -102,19 +102,21 @@
   "install": {
     "eyebrow": "Installation",
     "title": "Startklar machen",
-    "subtitle": "Am einfachsten über HACS. Die manuelle Installation funktioniert aber auch.",
+    "subtitle": "Am einfachsten über den eingebauten Marketplace. Die manuelle Installation funktioniert aber auch.",
     "tabs": {
-      "hacs": "HACS (empfohlen)",
+      "marketplace": "Marketplace (empfohlen)",
       "manual": "Manuell"
     },
-    "hacs": {
-      "button": "In HACS öffnen",
+    "marketplace": {
+      "button": "Im Marketplace öffnen",
       "steps": [
-        "HACS in Home Assistant öffnen (oder den Button oben verwenden).",
+        "In Home Assistant Einstellungen → Marketplace öffnen (oder den Button oben verwenden).",
         "Nach „pCloud Backup“ suchen und öffnen.",
         "Auf Download klicken, danach Home Assistant neu starten.",
         "Einstellungen → Geräte & Dienste → Integration hinzufügen → „pCloud Backup“ auswählen."
-      ]
+      ],
+      "legacy": "Home Assistant älter als 2026.11?",
+      "legacyLink": "Dann über HACS installieren."
     },
     "manual": {
       "button": "Aktuelles Release herunterladen",
@@ -145,7 +147,7 @@
     "cta": {
       "title": "Bereit für Offsite-Backups?",
       "text": "Kostenlos und Open Source unter MIT-Lizenz. Bugs, Ideen und Pull Requests sind auf GitHub willkommen.",
-      "button": "Zu HACS hinzufügen",
+      "button": "Im Marketplace öffnen",
       "issues": "Problem melden"
     },
     "maker": {

@@ -21,6 +21,7 @@ export async function generateMetadata({
       'pCloud',
       'backup',
       'backup agent',
+      'Marketplace',
       'HACS',
       'custom integration',
       'encrypted backup',

@@ -25,7 +25,7 @@ export default function About() {
               <p className="mt-4 max-w-md text-ghotso-text-muted">{t('cta.text')}</p>
               <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
                 <a
-                  href={project.hacsUrl}
+                  href={project.marketplaceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group inline-flex items-center justify-center gap-2 rounded-xl bg-ghotso-primary px-6 py-3 font-semibold text-ghotso-bg transition-all hover:-translate-y-0.5 hover:shadow-glow-primary"

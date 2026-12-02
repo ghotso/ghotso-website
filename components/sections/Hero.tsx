@@ -76,12 +76,12 @@ export default function Hero({ stats }: { stats: RepoStats }) {
 
           <motion.div {...reveal(0.24)} className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
-              href={project.hacsUrl}
+              href={project.marketplaceUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl bg-ghotso-primary px-7 py-3.5 font-semibold text-ghotso-bg shadow-[0_0_40px_rgb(200_255_61/0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_60px_rgb(200_255_61/0.55)]"
             >
-              {t('ctaHacs')}
+              {t('ctaMarketplace')}
               <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
