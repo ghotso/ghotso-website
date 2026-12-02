@@ -33,7 +33,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const showVersionBadge = repoName && !projectsWithoutVersion.includes(repoName);
 
   // Projects that should not show any shields/badges (e.g. new projects)
-  const projectsWithoutBadges = ['SpoolDB'];
+  const projectsWithoutBadges: string[] = [];
   const showBadges = repoName && !projectsWithoutBadges.includes(repoName);
 
   const statusColors = {

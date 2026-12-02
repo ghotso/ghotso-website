@@ -11,28 +11,12 @@ export default function ProjectsContent() {
 
   const allProjects = [
     {
-      id: 'spooldb',
-      title: 'SpoolDB',
-      description: 'A filament management system for hobby 3D printers and power users.',
-      tags: ['hardware', 'filament'],
-      status: 'wip' as const,
-      githubUrl: 'https://github.com/ghotso/SpoolDB',
-    },
-    {
       id: 'has-pcloud-backup',
       title: 'HAS-pCloud-Backup',
       description: 'A native Home Assistant Backup Agent integration for pCloud, enabling users to store, restore, and manage encrypted Home Assistant backups directly in their pCloud account.',
       tags: ['automation', 'home-server'],
       status: 'active' as const,
       githubUrl: 'https://github.com/ghotso/HAS-pCloud-Backup',
-    },
-    {
-      id: 'n8n-nodes-t0ggles',
-      title: 'n8n-nodes-t0ggles',
-      description: 'A lightweight n8n community node that connects n8n to the t0ggles tasks API.',
-      tags: ['automation', 'api'],
-      status: 'active' as const,
-      githubUrl: 'https://github.com/ghotso/n8n-nodes-t0ggles',
     },
   ];
 
