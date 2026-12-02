@@ -1,79 +1,59 @@
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
+import { SITE_URL } from '@/lib/project';
 
 export async function generateMetadata({
-  params,
+  params: { locale },
 }: {
-  params: Promise<{ locale: string }>;
+  params: { locale: string };
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const isGerman = locale === 'de';
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const title = t('title');
+  const description = t('description');
 
   return {
-    title: isGerman
-      ? 'ghotso - Entwickler Portfolio'
-      : 'ghotso - Developer Portfolio',
-    description: isGerman
-      ? 'Tech-Enthusiast, autodidaktischer Entwickler & Automatisierungs-Fan. Portfolio mit Open-Source-Projekten und persönlichen Projekten.'
-      : 'Tech enthusiast, self-taught developer & automation nerd. Portfolio showcasing open-source projects and personal work.',
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
     keywords: [
-      'developer',
-      'portfolio',
-      'open source',
-      'automation',
-      'home server',
-      'self-taught',
-      'React',
-      'Next.js',
-      'TypeScript',
-      'Python',
-      'Node.js',
+      'Home Assistant',
+      'pCloud',
+      'backup',
+      'backup agent',
+      'HACS',
+      'custom integration',
+      'encrypted backup',
+      'offsite backup',
     ],
-    authors: [{ name: 'Michael David Guggenbichler' }],
+    authors: [{ name: 'ghotso', url: 'https://github.com/ghotso' }],
     creator: 'ghotso',
+    alternates: {
+      canonical: `/${locale}/`,
+      languages: {
+        ...Object.fromEntries(routing.locales.map((l) => [l, `/${l}/`])),
+        'x-default': `/${routing.defaultLocale}/`,
+      },
+    },
     openGraph: {
       type: 'website',
-      locale: locale,
-      url: 'https://ghotso.dev',
+      locale: locale === 'de' ? 'de_AT' : 'en_US',
+      url: `/${locale}/`,
       siteName: 'ghotso.dev',
-      title: isGerman
-        ? 'ghotso - Entwickler Portfolio'
-        : 'ghotso - Developer Portfolio',
-      description: isGerman
-        ? 'Tech-Enthusiast, autodidaktischer Entwickler & Automatisierungs-Fan'
-        : 'Tech enthusiast, self-taught developer & automation nerd',
+      title,
+      description,
+      images: [{ url: '/og.png', width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
-      title: isGerman
-        ? 'ghotso - Entwickler Portfolio'
-        : 'ghotso - Developer Portfolio',
-      description: isGerman
-        ? 'Tech-Enthusiast, autodidaktischer Entwickler & Automatisierungs-Fan'
-        : 'Tech enthusiast, self-taught developer & automation nerd',
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-    alternates: {
-      canonical: 'https://ghotso.dev',
-      languages: {
-        en: 'https://ghotso.dev/en',
-        de: 'https://ghotso.dev/de',
-      },
+      creator: '@ghotso_dev',
+      title,
+      description,
+      images: ['/og.png'],
     },
     icons: {
-      icon: [
-        { url: '/favicon.png', type: 'image/png', sizes: 'any' },
-        { url: '/favicon.png', type: 'image/png', sizes: '32x32' },
-        { url: '/favicon.png', type: 'image/png', sizes: '16x16' },
-      ],
-      apple: [
-        { url: '/favicon.png', type: 'image/png', sizes: '180x180' },
-      ],
-      shortcut: '/favicon.png',
+      icon: '/favicon.png',
+      apple: '/favicon.png',
     },
   };
 }
-

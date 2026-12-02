@@ -1,17 +1,15 @@
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { routing } from '@/i18n/routing';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import ScrollToTop from '@/components/ScrollToTop';
-import '../globals.css';
-import { generateMetadata } from './metadata';
+import MotionProvider from '@/components/MotionProvider';
+import { isLocale, routing } from '@/i18n/routing';
+import { inter, mono } from '@/lib/fonts';
 
-export { generateMetadata };
+export { generateMetadata } from './metadata';
 
 export const dynamicParams = false;
-export const dynamic = 'force-static';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -19,36 +17,26 @@ export function generateStaticParams() {
 
 export default async function LocaleLayout({
   children,
-  params,
+  params: { locale },
 }: {
   children: React.ReactNode;
-  params: Promise<{ locale: string }>;
+  params: { locale: string };
 }) {
-  const resolvedParams = await params;
-  const locale = resolvedParams.locale;
-
-  if (!routing.locales.includes(locale as any)) {
-    notFound();
-  }
-
-  // Get messages for the specific locale - for static export, we load directly
-  const messages = await import(`@/i18n/messages/${locale}.json`).then(
-    (mod) => mod.default
-  );
+  if (!isLocale(locale)) notFound();
+  setRequestLocale(locale);
+  const messages = await getMessages();
 
   return (
-    <html lang={locale} className="scroll-smooth">
-      <body>
+    <html lang={locale} className={`${inter.variable} ${mono.variable} scroll-smooth`}>
+      <body className="min-h-screen overflow-x-hidden">
         <NextIntlClientProvider messages={messages} locale={locale} timeZone="Europe/Vienna">
-          <div className="min-h-screen flex flex-col">
+          <MotionProvider>
             <Navbar />
-            <main className="flex-grow">{children}</main>
+            <main>{children}</main>
             <Footer />
-            <ScrollToTop />
-          </div>
+          </MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>
   );
 }
-

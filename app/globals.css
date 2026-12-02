@@ -2,12 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
 
 @layer base {
+  :root {
+    /* Overridden by the next/font classes on <html> */
+    --font-sans: system-ui;
+    --font-mono: ui-monospace;
+  }
+  html {
+    scroll-padding-top: 6rem;
+  }
   body {
-    @apply bg-ghotso-bg text-ghotso-text;
-    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-ghotso-bg font-sans text-ghotso-text antialiased;
+  }
+  ::selection {
+    @apply bg-ghotso-primary text-ghotso-bg;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ghotso-accent ring-offset-2 ring-offset-ghotso-bg;
   }
 }
 
@@ -15,216 +32,47 @@
   .text-balance {
     text-wrap: balance;
   }
-}
 
-@keyframes pulse-slow {
-  0%, 100% {
-    opacity: 1;
+  .text-gradient {
+    @apply bg-gradient-to-r from-ghotso-primary via-[#8CF59E] to-ghotso-accent bg-clip-text text-transparent;
   }
-  50% {
-    opacity: 0.8;
-  }
-}
 
-@keyframes ping-slow {
-  0% {
-    transform: scale(1);
-    opacity: 0.3;
+  /* Faint grid that fades out towards the edges */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 30%, transparent 100%);
   }
-  50% {
-    transform: scale(1.1);
-    opacity: 0.1;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 0.3;
-  }
-}
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
+  /* Frosted glass panel with a hairline border */
+  .glass {
+    @apply border border-white/10 bg-white/[0.03] backdrop-blur-xl;
   }
-  50% {
-    transform: translateY(-10px);
+
+  /* Rotating conic gradient border; put it on a wrapper with 1px padding */
+  .border-gradient-spin {
+    background: conic-gradient(
+      from var(--angle),
+      rgb(200 255 61 / 0.7),
+      rgb(62 220 255 / 0.15) 25%,
+      rgb(62 220 255 / 0.7) 50%,
+      rgb(200 255 61 / 0.15) 75%,
+      rgb(200 255 61 / 0.7)
+    );
+    @apply animate-border-spin;
   }
 }
 
-@keyframes gradient-shift {
-  0%, 100% {
-    background-position: 0% 50%;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
-
-@keyframes glitch {
-  0%, 100% {
-    transform: translate(0);
-  }
-  20% {
-    transform: translate(-2px, 2px);
-  }
-  40% {
-    transform: translate(-2px, -2px);
-  }
-  60% {
-    transform: translate(2px, 2px);
-  }
-  80% {
-    transform: translate(2px, -2px);
-  }
-}
-
-@keyframes rotate-glow {
-  0% {
-    transform: rotate(0deg) scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: rotate(360deg) scale(1.1);
-    opacity: 0.5;
-  }
-}
-
-@keyframes scale-bounce {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-@keyframes neon-pulse {
-  0%, 100% {
-    opacity: 1;
-    filter: brightness(1) drop-shadow(0 0 10px rgba(200, 255, 61, 0.5));
-  }
-  50% {
-    opacity: 0.8;
-    filter: brightness(1.2) drop-shadow(0 0 20px rgba(200, 255, 61, 0.8));
-  }
-}
-
-@keyframes slide-in-right {
-  0% {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-@keyframes slide-in-left {
-  0% {
-    transform: translateX(-100%);
-    opacity: 0;
-  }
-  100% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-.animate-ping-slow {
-  animation: ping-slow 4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 3s ease infinite;
-}
-
-.animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(200, 255, 61, 0.1),
-    transparent
-  );
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite;
-}
-
-.animate-glitch {
-  animation: glitch 0.3s infinite;
-}
-
-.animate-rotate-glow {
-  animation: rotate-glow 3s ease-in-out infinite;
-}
-
-.animate-scale-bounce {
-  animation: scale-bounce 2s ease-in-out infinite;
-}
-
-.animate-neon-pulse {
-  animation: neon-pulse 2s ease-in-out infinite;
-}
-
-.animate-slide-in-right {
-  animation: slide-in-right 0.5s ease-out;
-}
-
-.animate-slide-in-left {
-  animation: slide-in-left 0.5s ease-out;
-}
-
-/* Smooth scroll behavior */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #030712;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #3EDCFF;
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #C8FF3D;
-}
-
-/* Selection color */
-::selection {
-  background: #C8FF3D;
-  color: #030712;
-}
-
-::-moz-selection {
-  background: #C8FF3D;
-  color: #030712;
-}
-

@@ -1,28 +1,16 @@
 import createNextIntlPlugin from 'next-intl/plugin';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Only use static export for production builds
-  // Dev server needs dynamic rendering
-  ...(process.env.NODE_ENV === 'production' && { output: 'export' }),
+  // Fully static site, deployed to GitHub Pages (see .github/workflows/pages.yml)
+  output: 'export',
+  // /en/ -> en/index.html, which GitHub Pages serves without extra config
+  trailingSlash: true,
   images: {
     unoptimized: true,
-  },
-  webpack: (config) => {
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      '@': path.resolve(__dirname),
-    };
-    return config;
   },
 };
 
 export default withNextIntl(nextConfig);
-
