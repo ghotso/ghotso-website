@@ -1,9 +1,12 @@
 # Builds the static export (next build -> out/) and publishes it to GitHub Pages (custom domain ghotso.dev).
+# The daily schedule rebuilds the site so the GitHub stats on the homepage stay current.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,9 +28,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run build
         env:
-          NODE_ENV: production
+          # Used by lib/github.ts for the repo stats (avoids the anonymous API rate limit)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # _next/ would otherwise be hidden by Jekyll processing
       - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v5

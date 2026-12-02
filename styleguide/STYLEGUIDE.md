@@ -47,8 +47,10 @@ danger:   #F87171
 3. TYPOGRAPHY
 ------------------------------------------------------------
 Font family:
-- Inter (primary)
-- fallback: system-ui
+- Inter (primary, `font-sans`)
+- JetBrains Mono (`font-mono`) for code, entity IDs, eyebrows and small labels
+- Both are self-hosted via next/font (lib/fonts.ts). Never load fonts from Google or other CDNs.
+- fallback: system-ui / ui-monospace
 
 Typography style:
 - Titles: bold or extra-bold
@@ -56,6 +58,8 @@ Typography style:
 - Minimal letter spacing
 - Clean, modern look
 - Links or important actions may use a subtle neon underline/accent
+- Headlines: tracking-tight, `text-balance`; one key phrase may use `.text-gradient` (lime → cyan)
+- Section eyebrows: mono, uppercase, tracking-[0.2em], ghotso-accent
 
 ------------------------------------------------------------
 4. RADIUS / SHAPES
@@ -70,11 +74,11 @@ Rounded shapes match the softness of the logo:
 ------------------------------------------------------------
 5. SPACING & LAYOUT
 ------------------------------------------------------------
-Container max-width: 1100px
+Container max-width: max-w-6xl (1152px); text-heavy sections max-w-3xl/4xl
 
 Section spacing:
-- Mobile: py-16
-- Desktop: py-24
+- Mobile: py-24
+- Desktop: py-32
 
 Interior spacing:
 - Cards: p-6 to p-8
@@ -127,30 +131,25 @@ Hover:
 ------------------------------------------------------------
 
 Navbar:
-- Height ~72px
-- Background: ghotso-panel
-- Border-bottom: 1px solid rgba(255,255,255,0.05)
-- Logo left, nav links right
-- Active link: ghotso-primary color with slight glow
+- Fixed, floating "pill" (rounded-2xl) with side margins
+- Transparent at the top; `.glass` + shadow once scrolled
+- Logo left, section anchors in the middle (scroll spy with sliding background), language switcher / GitHub / Sponsor right
+- Mobile: hamburger opens a glass panel below the pill
 
 Language Switcher:
-- Simple small buttons
-- opacity-60 → opacity-100 on hover
-- active language: ghotso-accent
-
-Dark/Light Mode Toggle:
-- smooth color transition
+- Segmented control, mono uppercase (EN | DE)
+- Active language: ghotso-primary on bg-white/10
 
 ------------------------------------------------------------
-9. PROJECT CARDS
+9. SURFACES & EFFECTS
 ------------------------------------------------------------
-Each project card uses:
-- Background: ghotso-panel
-- Rounded corners (rounded-2xl)
-- Padding: p-6 / p-8
-- Title: ghotso-primary or white with accent underline
-- Tech tags: outlined chips using accent color
-- Status badge: colored, subtle glow acceptable
+- `.glass`: border-white/10, bg-white/[0.03], backdrop-blur. The default card/panel surface.
+- SpotlightCard (components/ui/SpotlightCard.tsx): glass card with a glow that follows the pointer.
+- `.border-gradient-spin`: rotating conic lime/cyan border for a single hero element. Use once per page.
+- `.bg-grid`: faint 48px grid with a radial fade, for hero/backgrounds.
+- Aurora: large blurred lime/cyan blobs (`animate-aurora`) behind the hero.
+- Motion: reveal on scroll via components/animations/FadeIn.tsx (framer-motion); `prefers-reduced-motion` is respected (MotionProvider + globals.css).
+- No third-party embeds (iframes, badges, fonts); link out instead.
 
 ------------------------------------------------------------
 10. TAILWIND CONFIG SNIPPET
